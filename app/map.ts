@@ -185,7 +185,7 @@ export class AppMap{
     const layers = Opt.layers.filter(is_image_layer).map( layer=> ({
       id: layer.id,
       desc: layer.desc,
-      prtzoom: layer.prtzoom?? 15,  // default print zoom level
+      prtZoom: layer.prtZoom?? 15,  // default print zoom level
     }));
     this._tool_areamarker = new AreaMarker(this._map, layers)
       .setListener('setup', opt => {

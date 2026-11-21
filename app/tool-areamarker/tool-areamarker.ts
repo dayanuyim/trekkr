@@ -128,7 +128,7 @@ const toolHTML = Handlebars.compile(`
             <select class="areamarker-layer">
                 <option value="" disabled hidden>--圖層--</option>
                 {{#each layers}}
-                    <option value="{{id}}" data-prtzoom="{{prtzoom}}">{{desc}}</option>
+                    <option value="{{id}}" data-prt-zoom="{{prtZoom}}">{{desc}}</option>
                 {{/each}}
             </select>
             縮放層級<input type="number" class="areamarker-zoom" value="16" min="1" max="17" step="1" />
@@ -195,7 +195,7 @@ function shiftLonLat(
 interface LayerOpt {
     id: string,
     desc: string,
-    prtzoom: number,
+    prtZoom: number,
 };
 
 interface AreaMarkerOpt{
@@ -944,7 +944,7 @@ export default class AreaMarker{
 
     private getLayerPrintZoom(layer: string): number {
         const op = Array.from(this._layer.options).find(opt => opt.value === layer);
-        return op? Number.parseInt(op.dataset.prtzoom): 15;
+        return op? Number.parseInt(op.dataset.prtZoom): 15;
     }
 
     // 若座標系統是 TM2，直接使用 TM2，減少轉換造成的誤差。

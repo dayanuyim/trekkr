@@ -300,13 +300,29 @@ export default
         legend: false,
         type: 'xyz',
         url: [
-            //url: 'http://rudy-daily.tile.basecamp.tw/{z}/{x}/{y}.png',
+            'https://tiles.rudymap.tw/latest/{z}/{x}/{y}.png',
+            //'http://rudy-daily.tile.basecamp.tw/{z}/{x}/{y}.png',
             //'https://rudy-tile.basecamp.tw/{z}/{x}/{y}.png',
-            happyman3('rudy'),
+            //happyman3('rudy'),
         ],
         desc: '魯地圖',
         checked: true,
         opacity: 1.0,
+        minZoom: 7,
+        maxZoom: 18,
+    },
+    {
+        id: 'RUDY2x',
+        legend: false,
+        type: 'xyz',
+        url: [
+            'https://tiles.rudymap.tw/latest/{z}/{x}/{y}@2x.png',
+        ],
+        desc: '魯地圖(高解析)',
+        checked: false,
+        opacity: 1.0,
+        minZoom: 7,
+        maxZoom: 18,
     },
     {
         id: 'RUDY_PRINT',
@@ -318,6 +334,8 @@ export default
         desc: '魯地圖(印刷)',
         checked: false,
         opacity: 1.0,
+        prtZoom: 15,
+        maxZoom: 23,
     },
     {
         id: 'EMAP5',
@@ -327,7 +345,8 @@ export default
         desc: '通用地圖',
         checked: false,
         opacity: 1.0,
-        prtzoom: 16,
+        prtZoom: 16,
+        maxZoom: 20,
     },
     {
         id: 'NLSC_PHOTO_MIX',
@@ -337,7 +356,8 @@ export default
         desc: '通用地圖(空照+等高線)',
         checked: false,
         opacity: 1.0,
-        prtzoom: 16,
+        prtZoom: 16,
+        maxZoom: 20,
     },
     {
         id: 'NLSC_PHOTO2',
@@ -347,6 +367,7 @@ export default
         desc: '通用地圖(空照)',
         checked: false,
         opacity: 1.0,
+        maxZoom: 20,
     },
     /*
     {
@@ -367,7 +388,8 @@ export default
         desc: '2017-上河台灣全覽圖(北島)',
         checked: false,
         opacity: 1.0,
-        prtzoom: 16,
+        prtZoom: 16,
+        maxZoom: 16,
     },
     {
         id: 'B25000',
@@ -377,6 +399,7 @@ export default
         desc: '經建版地形圖25K',
         checked: false,
         opacity: 1.0,
+        maxZoom: 18,
     },
     {
         id: 'OSM',

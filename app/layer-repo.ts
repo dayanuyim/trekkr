@@ -100,18 +100,19 @@ function osmLayer(){
   });
 }
 
-function xyzLayer(url, options?){
+function xyzLayer(url, xyz_opts?){
   let urls = undefined;
   if(Array.isArray(url)){
     urls = url;
     url = undefined
   }
-  return new TileLayer(Object.assign({
-    source: new XYZ({
+  return new TileLayer({
+    source: new XYZ(Object.assign({
       url,
       urls,
-    }),
-  }, options));
+    }, xyz_opts)),
+    maxZoom: 23,   // align to the View maxZoom
+  });
 }
 
 function wmsLayer(url, layers, options?){
@@ -157,11 +158,15 @@ function kmlLayer(url, options?){
   }, options));
 }
 
-function mkLayer({type, url, legend, layers, interactable, readonly, seeable, seefilter, scale})
+function mkLayer({type, url, legend, layers, interactable, readonly, seeable, seefilter, scale, minZoom, maxZoom})
 {
   switch(type){
     case 'osm': return osmLayer();
-    case 'xyz': return xyzLayer(url, legend? {transition: 0}: undefined);
+    case 'xyz': return xyzLayer(url, {
+      transition: legend? 0: 250,
+      minZoom: minZoom?? 0,
+      maxZoom: maxZoom?? 42,
+    });
     case 'wms': return wmsLayer(url, layers);
     case 'json': return jsonLayer(url);
     case 'gpx': return gpxLayer(url, {interactable}, {readonly}, {seeable, seefilter, scale});
