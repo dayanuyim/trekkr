@@ -203,7 +203,11 @@ export class AppMap{
 
     this._map.once('rendercomplete', async () => {
       // @@ for easy to debug when init
-      //this._tool_areamarker.show();
+      //this._tool_areamarker.show({
+      //  coord: undefined,
+      //  xspan: 2000,
+      //  yspan: 2000,
+      //});
     });
   };
 

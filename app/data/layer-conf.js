@@ -323,6 +323,7 @@ export default
         opacity: 1.0,
         minZoom: 7,
         maxZoom: 18,
+        tileRatio: 2,
     },
     {
         id: 'RUDY_PRINT',

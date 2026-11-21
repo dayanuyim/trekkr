@@ -131,9 +131,12 @@ async function drawImageMap(
     throw new Error(`Invalid zoom level: ${z}`);
   }
 
+  // 取得 source 的 tile pixel ratio
+  const pixelRatio = source.getTilePixelRatio(1);
+
   // 決定 canvas width/height
-  ctx.canvas.width = Math.ceil(getExtentWidth(extent) / resolution);
-  ctx.canvas.height = Math.ceil(getExtentHeight(extent) / resolution);
+  ctx.canvas.width =  Math.ceil(getExtentWidth(extent)  / resolution * pixelRatio);
+  ctx.canvas.height = Math.ceil(getExtentHeight(extent) / resolution * pixelRatio);
 
   // 先填白底，透明的部分才能正常顯示。
   ctx.fillStyle = '#fff';
@@ -163,7 +166,6 @@ async function drawImageMap(
       const tileCoord: [number, number, number] = [z, x, y];
 
       const url = getTileUrl(tileCoord, 1, proj);
-      console.log(url);
       if (!url) continue;
 
       // TODO: 改平行下載
@@ -175,8 +177,8 @@ async function drawImageMap(
       const e = grid.getTileCoordExtent(tileCoord);
 
       // 5. 依照地圖座標計算瓦片在 Canvas 上的位置
-      const px = Math.round((e[0] - extent[0]) / resolution);   // diff of minx //取整數 避免縫合縫細
-      const py = Math.round((extent[3] - e[3]) / resolution);   // diff of maxy // webcoord y-axis 往上，canvas 反之往下，故用 maxy 而非 miny
+      const px = Math.round((e[0] - extent[0]) / resolution * pixelRatio);   // diff of minx //取整數 避免縫合縫細
+      const py = Math.round((extent[3] - e[3]) / resolution * pixelRatio);   // diff of maxy // webcoord y-axis 往上，canvas 反之往下，故用 maxy 而非 miny
       //const pw = Math.round(getExtentWidth(e) / resolution);  // img.width
       //const ph = Math.round(getExtentHeight(e) / resolution); // img.height
 

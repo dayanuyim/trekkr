@@ -158,7 +158,7 @@ function kmlLayer(url, options?){
   }, options));
 }
 
-function mkLayer({type, url, legend, layers, interactable, readonly, seeable, seefilter, scale, minZoom, maxZoom})
+function mkLayer({type, url, legend, layers, interactable, readonly, seeable, seefilter, scale, minZoom, maxZoom, tileRatio})
 {
   switch(type){
     case 'osm': return osmLayer();
@@ -166,6 +166,7 @@ function mkLayer({type, url, legend, layers, interactable, readonly, seeable, se
       transition: legend? 0: 250,
       minZoom: minZoom?? 0,
       maxZoom: maxZoom?? 42,
+      tilePixelRatio: tileRatio?? 1,
     });
     case 'wms': return wmsLayer(url, layers);
     case 'json': return jsonLayer(url);
