@@ -29,19 +29,19 @@ export class CtxMenu {
 
   private queryItem(item){
     if(!item.startsWith(".")) item = `.${item}`;
-    return this._menu.querySelector<HTMLAnchorElement>(`a${item}`)?.closest('.ctx-item');
+    return this._menu.querySelector<HTMLAnchorElement>(`a${item}`);
   }
 
   public setItem(item, cb){
     const el = this.queryItem(item);
-    el?.addEventListener('click', () => {
+    el?.closest('.ctx-item')?.addEventListener('click', () => {
       cb(el);
       this._menu.classList.remove('visible');
     });
   }
   public setItemClass(item, cls, enabled=true){
     const el = this.queryItem(item);
-    el?.classList.toggle(cls, enabled);
+    el?.closest('.ctx-item')?.classList.toggle(cls, enabled);
   }
 
   // special class to set
