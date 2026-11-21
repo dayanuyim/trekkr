@@ -789,6 +789,7 @@ export class AppMap{
 
     ctx.setItem(".item-gmap", (el) => {
       el.href = gmapUrl(this._ctxmenu_coord);
+      el.click();
     });
 
     ctx.setItem(".item-add-wpt", (el) => {
