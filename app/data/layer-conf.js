@@ -295,6 +295,11 @@ export default
         scale: 0.375,
     },
     //--------------------------------------------------------------------------------------
+
+    // TODO support Tile Json
+    // RUDY: https://tiles.rudymap.tw/tilejson
+    // 這邊問題在於，為了一致化操作，maxZoom 要改由直接從 tile source 取得，不能再依靠這個 conf 檔了。
+
     {
         id: 'RUDY',
         legend: false,
@@ -310,6 +315,7 @@ export default
         opacity: 1.0,
         minZoom: 7,
         maxZoom: 18,
+        attributions: "Map: Rudy (MOI.OSM Taiwan TOPO) | © OpenStreetMap contributors | Contours: Taiwan MOI",
     },
     {
         id: 'RUDY2x',
@@ -321,9 +327,10 @@ export default
         desc: '魯地圖(高解析)',
         checked: false,
         opacity: 1.0,
+        tileRatio: 2,
         minZoom: 7,
         maxZoom: 18,
-        tileRatio: 2,
+        attributions: "Map: Rudy (MOI.OSM Taiwan TOPO) | © OpenStreetMap contributors | Contours: Taiwan MOI",
     },
     {
         id: 'RUDY_PRINT',

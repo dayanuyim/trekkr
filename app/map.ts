@@ -2,7 +2,7 @@ import type { Vector as VectorSource } from 'ol/source';
 import type { FeatureLike } from 'ol/Feature';
 
 import { Feature, Overlay } from 'ol';
-import { defaults as defaultControls, ScaleLine, OverviewMap, ZoomSlider, Control } from 'ol/control';
+import { defaults as defaultControls, ScaleLine, OverviewMap, ZoomSlider } from 'ol/control';
 import { defaults as defaultInteractions, DragAndDrop, Modify, Select, MouseWheelZoom } from 'ol/interaction';
 import { Map, View, } from 'ol';
 import { Tile as TileLayer, Vector as VectorLayer, Graticule } from 'ol/layer';
@@ -122,7 +122,6 @@ export class AppMap{
           layers: [new TileLayer({ source: new OSM() })]
         }),
         new ZoomSlider(),
-        //new SaveCookieControl(),
       ]),
       interactions: defaultInteractions({
         mouseWheelZoom: false,  // TODO Support More Zoom Interactions. Although there are many zoom interactions, but only mouseWheelZoom provides 'condition' property to help temporarily disable the zoom behavior.

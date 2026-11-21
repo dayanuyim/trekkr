@@ -32,6 +32,8 @@ function lonLabelStyle(opt?)
 {
   return new Text(Object.assign({
     textBaseline: 'bottom',
+    offsetX: 0,
+    offsetY: -16,
   }, def_label_style, opt));
 }
 
@@ -81,7 +83,7 @@ function graticule(coordsys) {
       lonLabelFormatter: lon => lon.toFixed(3),
       latLabelFormatter: lat => lat.toFixed(3),
       latLabelStyle: latLabelStyle({ textBaseline: 'bottom' }),
-      lonLabelStyle: lonLabelStyle({ offsetY: -16 }),
+      lonLabelStyle: lonLabelStyle({ offsetY: -32 }),
     }));
     case 'twd67': return new Graticule(Object.assign(def_opt, def_tm2_opt, {
       gridProjection: 'EPSG:3828',  //TWD67
@@ -100,7 +102,16 @@ function osmLayer(){
   });
 }
 
-function xyzLayer(url, xyz_opts?){
+function tileJsonLayer(url, src_opts?){
+  return new TileLayer({
+    source: new TileJSON(Object.assign({
+      url,
+      crossOrigin: 'anonymous',
+    }, src_opts)),
+    maxZoom: 23,   // align to the View maxZoom
+  });
+}
+function xyzLayer(url, src_opts?){
   let urls = undefined;
   if(Array.isArray(url)){
     urls = url;
@@ -110,7 +121,8 @@ function xyzLayer(url, xyz_opts?){
     source: new XYZ(Object.assign({
       url,
       urls,
-    }, xyz_opts)),
+      attributionsCollapsible: false,
+    }, src_opts)),
     maxZoom: 23,   // align to the View maxZoom
   });
 }
@@ -158,7 +170,8 @@ function kmlLayer(url, options?){
   }, options));
 }
 
-function mkLayer({type, url, legend, layers, interactable, readonly, seeable, seefilter, scale, minZoom, maxZoom, tileRatio})
+// TODO: 參數愈來愈多，是否不要統一的介面了？
+function mkLayer({type, url, legend, layers, interactable, readonly, seeable, seefilter, scale, minZoom, maxZoom, tileRatio, attributions})
 {
   switch(type){
     case 'osm': return osmLayer();
@@ -167,6 +180,7 @@ function mkLayer({type, url, legend, layers, interactable, readonly, seeable, se
       minZoom: minZoom?? 0,
       maxZoom: maxZoom?? 42,
       tilePixelRatio: tileRatio?? 1,
+      attributions,
     });
     case 'wms': return wmsLayer(url, layers);
     case 'json': return jsonLayer(url);
