@@ -179,6 +179,7 @@ export class AppMap{
       .setListener('open', () => {
         this._setEleprofData(this._curr_feature_data);
       });
+    this._tool_eleprof.hidden = true;  //default to hide
 
     const layers = Opt.layers.filter(is_image_layer).map( layer=> ({
       id: layer.id,
@@ -443,7 +444,9 @@ export class AppMap{
           const { feature: feat, data } = buildFeatureData(feature);
 
           // try and check whether eleprof is open. (do this ONLY IF TRK IS AVAILABLE, since the canvas may become open.)
-          const show_eleprof = data.trkseg?.points?.length && this._tool_eleprof.tryOpening(Opt.eleprof_auto);
+          const is_trk_pt = data.trkseg?.points?.length;
+          if(is_trk_pt) this._tool_eleprof.hidden = false;  // show the control at the fist time trkpt picked
+          const show_eleprof = is_trk_pt && this._tool_eleprof.tryOpening(Opt.eleprof_auto);
           
           // also show the popup if the trkseg point has been shown.
           const show_popup = !show_eleprof || this._map.getOverlayById('trkseg-pt').getPosition();

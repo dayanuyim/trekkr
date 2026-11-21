@@ -1,4 +1,4 @@
-import {Tile as TileLayer, Vector as VectorLayer, Layer} from 'ol/layer';
+import {Tile as TileLayer, Vector as VectorLayer } from 'ol/layer';
 import {Vector as VectorSource, VectorTile, XYZ, OSM, TileJSON, TileWMS } from 'ol/source';
 import {GeoJSON, IGC, KML, TopoJSON} from 'ol/format';
 import {Stroke, Text, Fill} from 'ol/style';
@@ -108,14 +108,14 @@ function tileJsonLayer(url, src_opts?){
       url,
       crossOrigin: 'anonymous',
     }, src_opts)),
-    maxZoom: 23,   // align to the View maxZoom
   });
 }
+
 function xyzLayer(url, src_opts?){
   let urls = undefined;
   if(Array.isArray(url)){
     urls = url;
-    url = undefined
+    url = undefined;
   }
   return new TileLayer({
     source: new XYZ(Object.assign({
@@ -123,7 +123,6 @@ function xyzLayer(url, src_opts?){
       urls,
       attributionsCollapsible: false,
     }, src_opts)),
-    maxZoom: 23,   // align to the View maxZoom
   });
 }
 

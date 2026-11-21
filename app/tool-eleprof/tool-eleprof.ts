@@ -34,6 +34,9 @@ export default class ToolEleprof{
 
     _listeners = {};
 
+    get hidden(): boolean { return this._base.hidden === true; }
+    set hidden(val: boolean) { this._base.hidden = val; }
+
     get open(): boolean { return this._details.open; }
 
     get title(): string { return this._title.textContent; }
