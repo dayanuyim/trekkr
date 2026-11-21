@@ -29,8 +29,7 @@ import * as LayerRepo from './layer-repo';
 import { PtPopupOverlay } from './pt-popup';
 import { matchRules } from './sym'
 import { ToolEleprof } from './tool-eleprof';
-import { AreaMarker } from './tool-areamarker';
-import { exportLayerImage } from './draw-layer-image';
+import { AreaMarker, AreaMarkerExportImage } from './tool-areamarker';
 
 /*
 //TODO: better way to do this?
@@ -185,7 +184,8 @@ export class AppMap{
     const layers = Opt.layers.filter(is_image_layer).map( layer=> ({
       id: layer.id,
       desc: layer.desc,
-      prtZoom: layer.prtZoom?? 15,  // default print zoom level
+      prtZoom: layer.prtZoom,  //may be undefined
+      maxZoom: layer.maxZoom,  //may be undefined
     }));
     this._tool_areamarker = new AreaMarker(this._map, layers)
       .setListener('setup', opt => {
@@ -285,7 +285,7 @@ export class AppMap{
       this._gpx_layer.getTracks().flatMap(trk => trk.getGeometry().getCoordinates()); // flat the array of trek segment
 
     this._tool_areamarker_abort = false;
-    exportLayerImage(
+    AreaMarkerExportImage(
       layer.getSource(),
       opt,
       (status, prog, msg) => this._tool_areamarker.onProcess(status, prog, msg),

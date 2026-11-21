@@ -6,9 +6,9 @@ import type { Projection } from 'ol/proj';
 import { getWidth as getExtentWidth, getHeight as getExtentHeight, boundingExtent, containsCoordinate } from 'ol/extent';
 import { transform } from 'ol/proj';
 import { offset } from 'ol/sphere';
-import { WEB_MERCATOR, WGS84 } from './coord';
+import { WEB_MERCATOR, WGS84 } from '../coord';
 
-import { saveBlobAsFile, canvasToBlob } from './lib/dom-utils';
+import { saveBlobAsFile, canvasToBlob } from '../lib/dom-utils';
 
 interface ExportOptions {
   lonlat: Coordinate;     // top-left coord
@@ -23,7 +23,7 @@ interface ExportOptions {
   pagesize?: string;  // jsPDF's format: a3, a4,...
 }
 
-export async function exportLayerImage(
+export async function exportImage(
   source: XYZ|WMTS,
   opt: ExportOptions,
   on_progress?,
@@ -163,6 +163,7 @@ async function drawImageMap(
       const tileCoord: [number, number, number] = [z, x, y];
 
       const url = getTileUrl(tileCoord, 1, proj);
+      console.log(url);
       if (!url) continue;
 
       // TODO: 改平行下載

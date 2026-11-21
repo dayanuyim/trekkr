@@ -33,6 +33,9 @@ import { keyEnterToBlur, rafThrottle } from '../lib/dom-utils';
  *  - 直接設定 coordinate 由於為使用者指定，故不觸發 Alignment 行為
  */
 
+const DEF_PRT_ZOOM = 15;
+const MAX_PRT_ZOOM = 17;
+
 function km_str_to_meter_num(km: string): number { return Math.round(1000 * parseFloat(km)); }
 function meter_num_to_km_str(m: number): string { return (m / 1000).toFixed(3); }
 
@@ -128,10 +131,10 @@ const toolHTML = Handlebars.compile(`
             <select class="areamarker-layer">
                 <option value="" disabled hidden>--圖層--</option>
                 {{#each layers}}
-                    <option value="{{id}}" data-prt-zoom="{{prtZoom}}">{{desc}}</option>
+                    <option value="{{id}}" data-prt-zoom="{{prtZoom}}" data-max-zoom="{{maxZoom}}">{{desc}}</option>
                 {{/each}}
             </select>
-            縮放層級<input type="number" class="areamarker-zoom" value="16" min="1" max="17" step="1" />
+            縮放層級<input type="number" class="areamarker-zoom" value="1" min="1" max="1" step="1" />
         </p>
         <p>
             <span class="areamarker-opt">格式</span>
@@ -196,6 +199,7 @@ interface LayerOpt {
     id: string,
     desc: string,
     prtZoom: number,
+    maxZoom: number,
 };
 
 interface AreaMarkerOpt{
@@ -302,8 +306,11 @@ export default class AreaMarker{
     get layer(): string { return this._layer.value; }
     set layer(val: string) { this._layer.value = val?? ""; }
 
-    get zoom(): number { return parseFloat(this._zoom.value); }
+    get zoom(): number { return parseInt(this._zoom.value); }
     set zoom(val: number) { this._zoom.value = val.toString(); }
+
+    get max_zoom(): number { return parseInt(this._zoom.value); }
+    set max_zoom(val: number) { this._zoom.max = val.toString(); }
 
     get filetypes(): string[] {
         return Array.from(this._filetypes.querySelectorAll<HTMLInputElement>('input:checked')).map(i => i.value);
@@ -389,7 +396,8 @@ export default class AreaMarker{
             gpx_wpt: true,
             gpx_trk: false,
             layer: "",
-            zoom: 16,
+            zoom: DEF_PRT_ZOOM,
+            max_zoom: MAX_PRT_ZOOM,
             filetypes: ['png', 'pdf'],
             pagesize: 'a4',
         }, opt));
@@ -452,7 +460,8 @@ export default class AreaMarker{
         });
 
         this._layer.addEventListener('change', e => {
-            this.zoom = this.getLayerPrintZoom(this.layer);
+            const zoom_op = this.getDefaultZoomOption(this.layer);
+            Object.assign(this, zoom_op);
         });
 
         // panel dragging ==========
@@ -903,9 +912,25 @@ export default class AreaMarker{
         if(!opt.coordsys)
             opt.coordsys = opt.grid_coordsys;
 
-        opt.zoom = this.getLayerPrintZoom(opt.layer);
+        const zoom_op = this.getDefaultZoomOption(opt.layer);
 
-        Object.assign(this, opt);
+        Object.assign(this, zoom_op, opt);
+    }
+
+    private getDefaultZoomOption(layer){
+        const to_val = (v, def) => {
+            if(v) v = Number.parseInt(v);
+            if(v) v = Math.max(1, Math.min(v, MAX_PRT_ZOOM));  //limit to max zoom
+            return v? v: def;
+        }
+
+        const _op = Array.from(this._layer.options).find(opt => opt.value === layer);
+        const {prtZoom, maxZoom} = _op? _op.dataset: {};
+        return {
+            zoom:     to_val(prtZoom, DEF_PRT_ZOOM),
+            max_zoom: to_val(maxZoom, MAX_PRT_ZOOM),
+        };
+
     }
 
     // UI -> Data
@@ -941,11 +966,6 @@ export default class AreaMarker{
     }
 
     // utilts ======================
-
-    private getLayerPrintZoom(layer: string): number {
-        const op = Array.from(this._layer.options).find(opt => opt.value === layer);
-        return op? Number.parseInt(op.dataset.prtZoom): 15;
-    }
 
     // 若座標系統是 TM2，直接使用 TM2，減少轉換造成的誤差。
     private getProj(){
