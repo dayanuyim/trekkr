@@ -289,7 +289,8 @@ export function setDocTitle(title){
 interface TrksegPoint {
   coord: number[];
   ele: number;
-  time: number;
+  time: number; //epoch
+  timespan: number; //sec
   dist: number;
   speed: number;
 }
@@ -383,7 +384,7 @@ function getTrksegInfo(trk_feat, webcoord: number[]) {
 
   if (seg_idx >= 0) {
     let dist = 0;
-    let last_time = 0;
+    let time0;
 
     const trkseg = trksegs[seg_idx];
     const lonlats = trkseg.map(coord => toLonLat(coord));
@@ -392,8 +393,9 @@ function getTrksegInfo(trk_feat, webcoord: number[]) {
       const diff = i ? getDistance(lonlat, lonlats[i - 1]) : 0;
       const time = getEpochOfCoord(lonlat, layout);
 
-      last_time = time;
       dist += diff;
+      if (i == 0) time0 = time;
+
       return {
         // TODO: // lon lat 是必要的嗎？目前看來不會用到
         //lon: lonlat[0],
@@ -402,6 +404,7 @@ function getTrksegInfo(trk_feat, webcoord: number[]) {
         coord: trkseg[i],              // web coord, for showing in the map (計算localtime需要座標以取得tz, 所以保留coord全部維度)
         ele: getEleOfCoord(lonlat, layout),
         time,
+        timespan: (time0 && time)? (time - time0): undefined,
         dist,
         speed: 0, // placeholder 
       };

@@ -127,7 +127,9 @@ export const timestr2sec = (str) =>
 	return Number(hh) * 3600 + Number(mm) * 60 + Number(ss);
 }
 
-export const sec2timestr = (sec)=>{
+export const sec2timestr = (sec) => {
+    if(!Number.isFinite(sec)) return undefined;
+
 	const hh = Math.floor(sec / 3600);
 	sec -= 3600 * hh;
 	const mm = Math.floor(sec / 60);
