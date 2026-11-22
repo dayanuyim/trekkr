@@ -111,7 +111,12 @@ export class AppMap{
 
     this._map = new Map({
       target,
-      controls: defaultControls().extend([
+      controls: defaultControls({
+        attributionOptions: {
+          collapsible: true,
+          collapsed: false,
+        },
+      }).extend([
         new ScaleLine({
           bar: true,
           text: true,

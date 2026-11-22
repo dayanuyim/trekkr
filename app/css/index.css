@@ -1,3 +1,7 @@
+:root {
+    --toolbar-bottom: 2.5em;
+}
+
 /*
 * Noto Sans TC (Chinese_traditional) http://www.google.com/fonts/earlyaccess
  */
@@ -570,7 +574,7 @@ html, body {
 
 .toolbar-bottom{
     position: fixed;
-    bottom: 1.5em;
+    bottom: var(--toolbar-bottom);
     left: 50%;
     transform: translateX(-50%);
 }
@@ -586,7 +590,7 @@ html, body {
 }
 
 .ol-overviewmap {
-    bottom: 1.5em;
+    bottom: var(--toolbar-bottom);
 }
 .ol-overviewmap .ol-overviewmap-map{
     width: 25vw;
@@ -595,9 +599,26 @@ html, body {
 
 .ol-scale-bar,
 .ol-scale-line {
+    bottom: var(--toolbar-bottom);
     left: calc(100% - 16px);
-    bottom: 1.5em;
     transform: translateX(-100%);
+}
+
+.ol-attribution {
+    bottom: 0;
+    right: 0;
+}
+
+.ol-attribution button {
+    height: 14px;
+}
+
+.ol-attribution:not(.ol-collapsed) {
+    background-color: rgba(0,0,0,0.2);
+}
+.ol-attribution:not(.ol-collapsed) ul{
+    color: #ffffd4;
+    text-shadow: 0 0 4px black;
 }
 
 .save-cookie {

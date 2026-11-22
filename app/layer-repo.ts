@@ -77,13 +77,13 @@ function graticule(coordsys) {
 
   switch (coordsys) {
     case 'wgs84': return new Graticule(Object.assign(def_opt, {
-      latLabelStyle: latLabelStyle({ textBaseline: 'top' }),
+      latLabelStyle: latLabelStyle({ textBaseline: 'top' }),   //置下
+      lonLabelStyle: lonLabelStyle({ offsetY: 0 }),            //置下
     }));
     case 'wgs84-num': return new Graticule(Object.assign(def_opt, {
-      lonLabelFormatter: lon => lon.toFixed(3),
-      latLabelFormatter: lat => lat.toFixed(3),
-      latLabelStyle: latLabelStyle({ textBaseline: 'bottom' }),
-      lonLabelStyle: lonLabelStyle({ offsetY: -32 }),
+      lonLabelFormatter: lon => lon.toFixed(4),
+      latLabelFormatter: lat => lat.toFixed(4),
+      latLabelStyle: latLabelStyle({ textBaseline: 'bottom' }),  //置上
     }));
     case 'twd67': return new Graticule(Object.assign(def_opt, def_tm2_opt, {
       gridProjection: 'EPSG:3828',  //TWD67
@@ -121,7 +121,7 @@ function xyzLayer(url, src_opts?){
     source: new XYZ(Object.assign({
       url,
       urls,
-      attributionsCollapsible: false,
+      attributionsCollapsible: true,
     }, src_opts)),
   });
 }

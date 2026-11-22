@@ -67,7 +67,7 @@ details.open-upward[open] summary::marker {
     background: rgba(255,255,255,.5);
     width: 1em;
     height: 1em;
-    padding: 4px;
+    padding: 2px 4px;
     vertical-align: middle;  /* erase the gap between summary and details-content */
     border-style: double;
     border-color: lightgray;
