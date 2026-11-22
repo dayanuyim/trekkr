@@ -1,6 +1,6 @@
 'use strict';
 
-import * as moment from 'moment-timezone';
+//import * as moment from 'moment-timezone';
 //import moment from 'moment-timezone/builds/moment-timezone-with-data-10-year-range';
 import tzlookup from '@photostructure/tz-lookup';
 
@@ -14,6 +14,7 @@ import { getTrkptIndices, isTrkFeature, isWptFeature } from './ol/gpx-common';
 //import elevationApi from 'google-elevation-api';
 import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 import Opt from './opt';
+import { formatLocalTimeISO8601 } from './lib/utils';
 
 const Param = {
   tz: undefined,
@@ -221,7 +222,7 @@ export const getEstElevation = async (coord) => {
   }
 };
 
-export function getLocalTimeByCoord(coord, layout?)
+function getLocalTimeByCoord(coord, layout?)
 {
   const epoch = getEpochOfCoord(coord, layout);
   if(!epoch)
@@ -234,7 +235,16 @@ export function getLocalTimeByCoord(coord, layout?)
     Param.tz = tzlookup(lat, lon);
   }
 
-  return moment.unix(epoch).tz(Param.tz);
+  return {epoch, tz: Param.tz};
+  //return moment.unix(epoch).tz(Param.tz);
+}
+
+export function getLocalTimeStrByCoord(coord, layout?)
+{
+  const {epoch, tz} = getLocalTimeByCoord(coord, layout)?? {};
+  if(epoch && tz)
+    return formatLocalTimeISO8601(epoch, tz, ' ');
+  return undefined;
 }
 
 export interface FilterRule {

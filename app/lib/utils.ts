@@ -151,6 +151,30 @@ export const sec2hhmmstr = (sec, showSign=false)=>{
                 '-' + str;
 }
 
+export function formatLocalTimeISO8601(epoch: number, tz: string, dateSeparator='T') {
+  const {
+    year, month, day,
+    hour, minute, second,
+  } = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(epoch * 1000)
+      .map(({ type, value }) => [type, value])
+  );
+
+  return `${year}-${month}-${day}${dateSeparator}${hour}:${minute}:${second}`;
+}
+
+export function isSameDayISO8601(time1: string, time2: string) {
+  return time1.slice(0, 10) === time2.slice(0, 10);
+}
 
 // Array-like Utils ==============================
 const paring = (arr) => {

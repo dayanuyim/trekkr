@@ -8,7 +8,7 @@ import GPXStyle from '../style/GPX';
 import { def_trk_color, isTrkFeature, isWptFeature, olWptFeature, olTrackFeature, getTrkptIndices, createGpxText } from '../gpx-common';
 
 import { getSymbol } from '../../sym'
-import { getEpochOfCoord, companionColor, getLocalTimeByCoord } from '../../common';
+import { getEpochOfCoord, companionColor, getLocalTimeStrByCoord } from '../../common';
 import { splitContinuity } from '../../lib/utils';
 
 
@@ -332,8 +332,8 @@ class GPX extends VectorLayer<VectorSource>{
       .flatMap(trkseg => {
         return splitContinuity(
           trkseg,
-          coord => getLocalTimeByCoord(coord, layout),
-          (t1, t2) => t1.isSame(t2, 'day')
+          coord => getLocalTimeStrByCoord(coord, layout),
+          (t1, t2) => t1?.slice(0, 10) == t2?.slice(0, 10),  // t may be undefined
         );
     });
     //const ts2 = performance.now();

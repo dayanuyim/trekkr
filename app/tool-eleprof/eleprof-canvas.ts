@@ -1,7 +1,7 @@
 import { debounce } from 'lodash-es';
 import { clamp, binsearchIndex, sec2timestr } from '../lib/utils';
 import { rafThrottle } from '../lib/dom-utils';
-import { getLocalTimeByCoord } from '../common';
+import { getLocalTimeStrByCoord } from '../common';
 
 export default class EleprofCanvas {
   private _canvas: HTMLCanvasElement;
@@ -359,7 +359,7 @@ export default class EleprofCanvas {
       `距離: ${point.dist.toFixed(0)} m`,
       `速度: ${point.speed.toFixed(1)} km/h`,
       `時距: ${sec2timestr(point.timespan)?? '-'}`,
-      `時間: ${getLocalTimeByCoord(point.coord)?.format('YYYY-MM-DD HH:mm:ss')?? '-'}`,
+      `時間: ${getLocalTimeStrByCoord(point.coord)?? '-'}`,
     ];
 
     ctx.font = `${font_size}px sans-serif`;   // set font before measureText

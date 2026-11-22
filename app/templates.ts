@@ -36,8 +36,9 @@ Handlebars.registerHelper('fmtNum', function(n, digits) {
     return n.toFixed(digits);
 });
 
-Handlebars.registerHelper('fmtTime', function(moment) {
-    return moment? moment.format('YYYY-MM-DD HH:mm:ss'): '-';
+Handlebars.registerHelper('fmtTime', function(time) {
+    return time;
+    //return moment? moment.format('YYYY-MM-DD HH:mm:ss'): '-';
 });
 
 Handlebars.registerHelper('fmtDir', function(dir) {

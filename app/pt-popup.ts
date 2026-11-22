@@ -5,9 +5,8 @@ import {toStringXY} from 'ol/coordinate';
 import {toLonLat} from 'ol/proj';
 import {toTWD97, toTWD67, toTaipowerCoord} from './coord';
 
-//import * as moment from 'moment-timezone';
 import { getSymbol, matchRules, symbol_inv } from './sym'
-import { getEstElevation, getEleOfCoord, setEleOfCoord, getLocalTimeByCoord, gmapUrl, colorCode, complementaryColor, buildFeatureData, fmtSnText } from './common'
+import { getEstElevation, getEleOfCoord, setEleOfCoord, getLocalTimeStrByCoord, gmapUrl, colorCode, complementaryColor, buildFeatureData, fmtSnText } from './common'
 import { olWptFeature, def_trk_color, createGpxText} from './ol/gpx-common';
 import { delayToEnable } from './lib/dom-utils';
 import Opt from './opt';
@@ -585,7 +584,7 @@ export class PtPopupOverlay extends Overlay{
         const is_wpt = !trk;
         const coordsys = Opt.coordsys;
         const coordxy = pt.coord.slice(0, 2);
-        const time = getLocalTimeByCoord(pt.coord);
+        const timestr = getLocalTimeStrByCoord(pt.coord);
         const ele = getEleOfCoord(pt.coord);
         const symbol = getSymbol(pt.sym);
 
@@ -637,7 +636,7 @@ export class PtPopupOverlay extends Overlay{
             });
         }
 
-        this.pt_time = time? fmtTime(time): '-';
+        this.pt_time = timestr?? '-';
 
         displayElem(this._sym_copyright, is_wpt);
         if(symbol){
