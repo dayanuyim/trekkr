@@ -379,7 +379,7 @@ export class AppMap{
       if (e.dragging)
         return;
       this.hoverFeatures(e);
-    }, 150));
+    }, 200));
 
     map.on('click', (e) => {
       this.showFeatures(e);
@@ -481,7 +481,7 @@ export class AppMap{
   };
 
   private _setEleprofData(feature_data){
-    if(!feature_data.trk || !feature_data?.trkseg?.points?.length)
+    if(!feature_data?.trk || !feature_data?.trkseg?.points?.length)
       return;
     const { trk: { name, seg_num }, trkseg: { idx, points, pt_idx } } = feature_data;
     this._tool_eleprof.title = name;

@@ -433,7 +433,7 @@ export default
         id: 'TAIPEI_URBAN',
         legend: false,
         type: 'xyz',
-        url: 'http://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/WMTS/tile/1.0.0/Urban_EMap/default/GoogleMapsCompatible/{z}/{y}/{x}',
+        url: 'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/WMTS/tile/1.0.0/Urban_EMap/default/GoogleMapsCompatible/{z}/{y}/{x}',
         desc: '臺北市電子地圖',
         checked: false,
         opacity: 1.0,
