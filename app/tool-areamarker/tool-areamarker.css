@@ -63,7 +63,7 @@
 /* ---------------- Panel Hover --------------------- */
 
 .tool-areamarker.doing,
-.tool-areamarker:has(.areamarker-content:hover) {
+.tool-areamarker:not(.panning):has(.areamarker-content:hover) {
     background: rgba(255,255,255,0.7);
     transition: background-color 1.5s ease-out;
 }
@@ -77,11 +77,17 @@
 
 /* ---------------- Panel 精簡模式 ------------------ */
 
-.tool-areamarker:not(.doing) .areamarker-content:not(:hover) *,
+.tool-areamarker.panning         .areamarker-content *,
+.tool-areamarker.panning         .areamarker-header,
+.tool-areamarker.panning         .areamarker-footer,
+.tool-areamarker:not(.doing)     .areamarker-content:not(:hover)  *,
 .tool-areamarker:not(.doing):has(.areamarker-content:not(:hover)) .areamarker-header,
 .tool-areamarker:not(.doing):has(.areamarker-content:not(:hover)) .areamarker-footer {
     visibility: hidden;
 }
+.tool-areamarker.panning     .areamarker-content             .areamarker-coord,
+.tool-areamarker.panning     .areamarker-content             .areamarker-xspan,
+.tool-areamarker.panning     .areamarker-content             .areamarker-yspan,
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-coord,
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-xspan,
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-yspan {
@@ -91,22 +97,28 @@
     background: var(--marker-bgcolor);
 }
 
+.tool-areamarker.panning     .areamarker-content             .areamarker-coord,
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-coord {
     position: absolute;
     top: 0;
     left: 0;
     text-align: left;
 }
+
+.tool-areamarker.panning     .areamarker-content             .areamarker-coord:has(+ .locked),
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-coord:has(+ .locked) {
     margin-left: 28px;
 }
 
+.tool-areamarker.panning     .areamarker-content             .areamarker-xspan,
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-xspan {
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
 }
+
+.tool-areamarker.panning     .areamarker-content             .areamarker-yspan,
 .tool-areamarker:not(.doing) .areamarker-content:not(:hover) .areamarker-yspan {
     position: absolute;
     top: 50%;

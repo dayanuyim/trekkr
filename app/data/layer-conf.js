@@ -83,6 +83,10 @@ function happyman3(id){
     return `https://tile.happyman.idv.tw/map/${id}/{z}/{x}/{y}.png`;
 }
 
+function happyman4(id){
+   return `https://tile.happyman.idv.tw/mp/service?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${id}&STYLE=default&FORMAT=image/png&TILEMATRIXSET=gm_grid&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
+}
+
 export default
 [
     {
@@ -178,6 +182,16 @@ export default
         //url: happyman2('happyman'),
         url: happyman3('gpxtrack'),
         desc: '地圖產生器航跡',
+        checked: false,
+        opacity: 1.0,
+    },
+    {
+        id: 'HM_GPXTRACK2',
+        legend: true,
+        type: 'xyz',
+        //url: happyman2('happyman'),
+        url: happyman4('happyman'),
+        desc: '地圖產生器航跡/航點',
         checked: false,
         opacity: 1.0,
     },
